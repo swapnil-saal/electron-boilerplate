@@ -1,0 +1,31 @@
+{
+  "name": "electron-boilerplate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron + Vite + React + TypeScript boilerplate",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"npm run dev:electron\"",
+    "dev:electron": "npm run build:electron && wait-on tcp:5173 && electron .",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && npm run build:electron",
+    "package": "CSC_IDENTITY_AUTO_DISCOVERY=false npm run build && electron-builder --mac",
+    "package:dir": "CSC_IDENTITY_AUTO_DISCOVERY=false npm run build && electron-builder --mac --dir"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^9.0.0",
+    "electron": "^41.0.0",
+    "electron-builder": "^26.9.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.0.0",
+    "wait-on": "^8.0.0"
+  }
+}
